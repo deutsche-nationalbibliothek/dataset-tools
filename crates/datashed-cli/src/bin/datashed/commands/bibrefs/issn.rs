@@ -10,7 +10,7 @@ fn issn_re() -> &'static Regex {
     RE.get_or_init(|| {
         Regex::new(
             r"(?ix)ISSN(?:-L)?(?:\s*\((?:print|internet)\)\s*)?(?::?\s*)?\s
-            (\d{4}[-\u00AD\u2010\u2011\u2014]\d{3}[\dXx])",
+            (\d{4})([-\u00AD\u2010\u2011\u2014])(\d{3}[\dXx])",
         )
         .unwrap()
     })
@@ -27,68 +27,29 @@ impl IssnMatcher {
     }
 }
 
-const DIGITS: [char; 10] =
-    ['_', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
-
-fn is_valid(issn: &str) -> bool {
-    let n = issn.chars().count();
-    debug_assert!(n == 9);
-
-    let sum: u64 = issn
-        .chars()
-        .take(n - 1)
-        .filter_map(|c| {
-            if c.is_ascii_digit() {
-                Some(((c as u8) - 48) as u64)
-            } else {
-                None
-            }
-        })
-        .zip((2..n).rev())
-        .map(|(digit, i)| digit * (i as u64))
-        .sum();
-
-    let rem = sum % 11;
-
-    let digit = if rem > 0 {
-        let digit = 11 - rem;
-        if digit < 10 {
-            DIGITS[digit as usize]
-        } else {
-            'X'
-        }
-    } else {
-        '0'
-    };
-
-    match issn.chars().last() {
-        // be tolerant if the check digit is in lower case
-        Some('x') => digit == 'X',
-        Some(c) => c == digit,
-        _ => false,
-    }
-}
-
 impl Matcher for IssnMatcher {
     fn matches(&self, data: &[u8]) -> Vec<Reference> {
         issn_re()
             .captures_iter(data.as_ref())
             .filter_map(|caps| {
                 let m = caps.get(0).unwrap();
-                let (_, [value]) = caps.extract();
-                let v = value.to_str().unwrap();
+                let (_, [group1, separator, group2]) = caps.extract();
+                let value = format!(
+                    "{}-{}",
+                    unsafe { group1.to_str_unchecked() },
+                    unsafe { group2.to_str_unchecked() }
+                );
 
-                if is_valid(v) {
-                    let value = if self.normalize {
-                        let offset = v
-                            .char_indices()
-                            .map(|(i, _)| i)
-                            .nth_back(3)
-                            .unwrap();
-
-                        format!("{}-{}", &v[0..4], &v[offset..])
+                if issn::Issn::new(&value).is_ok() {
+                    let value = if !self.normalize {
+                        format!(
+                            "{}{}{}",
+                            unsafe { group1.to_str_unchecked() },
+                            unsafe { separator.to_str_unchecked() },
+                            unsafe { group2.to_str_unchecked() }
+                        )
                     } else {
-                        v.to_string()
+                        value
                     };
 
                     Some(Reference {
