@@ -15,50 +15,50 @@ license = "EUPL-1.2"
 rust-version = "1.89"
 
 [workspace.dependencies]
-actix-files = { version = "0.7.2" }
-actix-web = { version = "4.18.1", features = ["openssl"] }
-anyhow = { version = "1.0.104" }
+actix-files = { version = "0.7.10" }
+actix-web = { version = "4.24.2", features = ["openssl"] }
+anyhow = { version = "1.0.105" }
 approx = { version = "0.7.0" }
 assert_cmd = { version = "2.2.2" }
 assert_fs = { version = "1.1.4" }
-bstr = { version = "1.13.1" }
-clap_complete = { version = "4.6.11" }
+bstr = { version = "1.14.0" }
+clap_complete = { version = "4.6.12" }
 dataset-core = { path = "crates/dataset-core", version = "0.1.0" }
-env_logger = { version = "0.11.11" }
-hashbrown = { version = "0.17.1" }
-indexmap = { version = "2.14.2", features = ["serde"] }
+env_logger = { version = "0.11.13" }
+hashbrown = { version = "0.17.2" }
+indexmap = { version = "2.15.0", features = ["serde"] }
 indicatif = { version = "0.18.6", features = ["rayon"] }
 isbn = { version = "0.8" }
 issn = { version = "0.1.0" }
 lingua = { version = "1.8.0" }
 ndarray = { version = "0.17.2" }
 openssl = { version = "0.10.81" }
-owo-colors = { version = "4.4.0" }
+owo-colors = { version = "4.4.2" }
 pica-record = { version = "1.4.0", features = ["serde"] }
 predicates = { version = "3.1.4" }
 rayon = { version = "1.12.0" }
-regex = { version = "1.13.1" }
+regex = { version = "1.13.2" }
 reqwest = { version = "0.13.5", features = ["json"] }
 semver = { version = "1.0.28", features = ["serde"] }
-serde_json = { version = "1.0.154" }
-serde = { version = "1.0.229", features = ["derive"] }
-sha2 = { version = "0.11.1" }
+serde_json = { version = "1.0.157" }
+serde = { version = "1.0.230", features = ["derive"] }
+sha2 = { version = "0.11.3" }
 sophia = { version = "0.10.0" }
-tar = { version = "0.4.46" }
+tar = { version = "0.4.47" }
 thiserror = { version = "2.0.21" }
-tokio = { version = "1.54.1", features = ["rt"] }
-toml_edit = { version = "0.25.17", features = ["serde"] }
+tokio = { version = "1.55.0", features = ["rt"] }
+toml_edit = { version = "0.25.22", features = ["serde"] }
 unicode_categories = { version = "0.1.1" }
 unicode-normalization = { version = "0.1.26" }
-url = { version = "2.5.8", features = ["serde"] }
-walkdir = { version = "3.1.0" }
+url = { version = "2.5.9", features = ["serde"] }
+walkdir = { version = "3.1.1" }
 
 [workspace.dependencies.clap]
-version = "4.6.7"
+version = "4.6.10"
 features = ["derive", "wrap_help", "env", "cargo"]
 
 [workspace.dependencies.flate2]
-version = "1.1.10"
+version = "1.1.11"
 default-features = false
 features = ["zlib-rs"]
 
