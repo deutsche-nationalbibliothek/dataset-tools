@@ -41,8 +41,8 @@ hashbrown = { workspace = true }
 indexmap = { workspace = true }
 indicatif = { workspace = true }
 isbn = { workspace = true }
-issn = { workspace = true }
 lingua = { workspace = true }
+marc21-stdnum = { workspace = true }
 ndarray = { workspace = true }
 openssl = { workspace = true }
 owo-colors = { workspace = true }

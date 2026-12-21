@@ -1,3 +1,4 @@
+use std::str::FromStr;
 use std::sync::OnceLock;
 
 use bstr::ByteSlice;
@@ -23,36 +24,6 @@ impl OrcidMatcher {
     }
 }
 
-const DIGITS: [char; 11] =
-    ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'X'];
-
-fn is_valid(orcid: &str) -> bool {
-    let n = orcid.chars().count();
-
-    let total: u64 = orcid
-        .chars()
-        .take(n - 1)
-        .filter_map(|c| {
-            if c.is_ascii_digit() {
-                Some(((c as u8) - 48) as u64)
-            } else {
-                None
-            }
-        })
-        .fold(0u64, |acc, digit| (acc + digit) * 2);
-
-    let reminder = total % 11;
-    let result = (12 - reminder) % 11;
-    let digit = DIGITS[result as usize];
-
-    match orcid.chars().last() {
-        // be tolerant if the check digit is in lower case
-        Some('x') => digit == 'X',
-        Some(c) => c == digit,
-        _ => false,
-    }
-}
-
 impl Matcher for OrcidMatcher {
     fn matches(&self, data: &[u8]) -> Vec<Reference> {
         orcid_re()
@@ -61,16 +32,11 @@ impl Matcher for OrcidMatcher {
                 let m = caps.get(0).unwrap();
                 let (_, [value]) = caps.extract();
                 let v = value.to_str().unwrap();
+                let v2 = v.to_ascii_uppercase();
 
-                if is_valid(v) {
+                if let Ok(value) = marc21_stdnum::Orcid::from_str(&v2) {
                     let value = if self.normalize {
-                        v.chars()
-                            .map(|c| match c {
-                                ch if ch.is_ascii_digit() => ch,
-                                'x' | 'X' => 'X',
-                                _ => '-',
-                            })
-                            .collect::<String>()
+                        value.to_string()
                     } else {
                         v.to_string()
                     };
@@ -89,7 +55,75 @@ impl Matcher for OrcidMatcher {
     }
 }
 
-// #[cfg(test)]
-// mod tests {
-//     use super::*;
-// }
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_orcid_default() {
+        let matcher = OrcidMatcher::default();
+
+        let matches =
+            matcher.matches(b"https://orcid.org/0000-0002-1694-233X");
+        assert_eq!(matches.len(), 1);
+
+        assert_eq!(
+            matches[0],
+            Reference {
+                reftype: ReferenceType::Orcid,
+                value: "0000-0002-1694-233X".into(),
+                start: 0,
+                end: 37,
+            }
+        );
+
+        let matches =
+            matcher.matches(b"https://orcid.org/0000-0002-1694-233X");
+        assert_eq!(matches.len(), 1);
+
+        assert_eq!(
+            matches[0],
+            Reference {
+                reftype: ReferenceType::Orcid,
+                value: "0000-0002-1694-233X".into(),
+                start: 0,
+                end: 37,
+            }
+        );
+    }
+
+    #[test]
+    fn test_orcid_normalize() {
+        let matcher = OrcidMatcher::new(true);
+
+        let matches =
+            matcher.matches(b"https://orcid.org/0000-0002-1694-233x");
+        assert_eq!(matches.len(), 1);
+
+        assert_eq!(
+            matches[0],
+            Reference {
+                reftype: ReferenceType::Orcid,
+                value: "0000-0002-1694-233X".into(),
+                start: 0,
+                end: 37,
+            }
+        );
+
+        let matcher = OrcidMatcher::new(false);
+
+        let matches =
+            matcher.matches(b"https://orcid.org/0000-0002-1694-233x");
+        assert_eq!(matches.len(), 1);
+
+        assert_eq!(
+            matches[0],
+            Reference {
+                reftype: ReferenceType::Orcid,
+                value: "0000-0002-1694-233x".into(),
+                start: 0,
+                end: 37,
+            }
+        );
+    }
+}
