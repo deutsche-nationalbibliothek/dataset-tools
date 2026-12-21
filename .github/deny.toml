@@ -73,6 +73,18 @@ ignore = [
   "RUSTSEC-2025-0141", # https://github.com/pola-rs/polars/issues/26018
   "RUSTSEC-2026-0195", # https://rustsec.org/advisories/RUSTSEC-2026-0195
   "RUSTSEC-2026-0194", # https://rustsec.org/advisories/RUSTSEC-2026-0194
+  "RUSTSEC-2026-0542", # https://rustsec.org/advisories/RUSTSEC-2026-0542
+  "RUSTSEC-2026-0258", # https://rustsec.org/advisories/RUSTSEC-2026-0258
+  "RUSTSEC-2026-0594", # https://rustsec.org/advisories/RUSTSEC-2026-0594
+
+  # chrono and chrono-tz are unmaintained (chronotope/chrono#1768)
+  # and have no replacement release.
+  "RUSTSEC-2026-0543",
+  "RUSTSEC-2026-0555",
+
+  # paste
+  "RUSTSEC-2024-0436",
+
 ]
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
 # If this is false, then it uses a built-in git library.
