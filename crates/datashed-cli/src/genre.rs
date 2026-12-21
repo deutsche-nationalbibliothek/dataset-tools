@@ -7,7 +7,7 @@ use crate::refinement::Refinements;
 pub type GenreRefinements = Refinements<Genre>;
 
 pub(crate) const GENRES: [&str; 4] =
-    ["fiction", "childrens-and-youth", "nonfiction", "none"];
+    ["fiction", "juvenile-literature", "nonfiction", "none"];
 
 #[derive(Debug, Default, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
