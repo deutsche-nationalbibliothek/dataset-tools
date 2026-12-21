@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/datashed-cli", "crates/unhyphen"]
+members = ["crates/datashed", "crates/unhyphen"]
 
 [workspace.package]
 authors = ["Nico Wagner <n.wagner@dnb.de>"]
