@@ -1,11 +1,6 @@
 [workspace]
 resolver = "3"
-members = [
-  "crates/dataset-cli",
-  "crates/dataset-core",
-  "crates/datashed-cli",
-  "crates/unhyphen",
-]
+members = ["crates/dataset-core", "crates/datashed-cli", "crates/unhyphen"]
 
 [workspace.package]
 authors = ["Nico Wagner <n.wagner@dnb.de>"]

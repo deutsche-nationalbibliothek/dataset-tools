@@ -9,7 +9,6 @@ install the program with the default features:
 
 ```console
 $ cargo install --path crates/datashed-cli
-$ cargo install --path crates/dataset-cli
 ```
 
 The binary can be built with the following features as needed:
