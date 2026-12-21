@@ -40,7 +40,7 @@ impl Matcher for IssnMatcher {
                     unsafe { group2.to_str_unchecked() }
                 );
 
-                if issn::Issn::new(&value).is_ok() {
+                if marc21_stdnum::Issn::new(&value).is_ok() {
                     let value = if !self.normalize {
                         format!(
                             "{}{}{}",

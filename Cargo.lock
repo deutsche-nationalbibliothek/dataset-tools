@@ -1092,8 +1092,8 @@ dependencies = [
  "indexmap",
  "indicatif",
  "isbn",
- "issn",
  "lingua",
+ "marc21-stdnum",
  "ndarray",
  "openssl",
  "owo-colors",
@@ -2050,15 +2050,6 @@ dependencies = [
  "arrayvec",
  "codegen",
  "roxmltree",
-]
-
-[[package]]
-name = "issn"
-version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "73a6cdb7ed21cb6838f8c5db57510cb54d4678d4fbe7e3a1d7eea9a7230a5687"
-dependencies = [
- "arrayvec",
 ]
 
 [[package]]
@@ -3065,6 +3056,15 @@ name = "maplit"
 version = "1.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3e2e65a1a2e43cfcb47a895c4c8b10d1f4a61097f9f254f183aee60cad9c651d"
+
+[[package]]
+name = "marc21-stdnum"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "decc25916ef96cb951dc5949c4e90f6ae040ce56e47cf151490c95d9c3ca85c3"
+dependencies = [
+ "arrayvec",
+]
 
 [[package]]
 name = "matrixmultiply"
