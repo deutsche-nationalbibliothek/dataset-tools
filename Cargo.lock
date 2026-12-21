@@ -1057,23 +1057,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dataset-cli"
-version = "0.1.0"
-dependencies = [
- "actix-web",
- "clap",
- "dataset-core",
- "indicatif",
- "polars",
- "rayon",
- "reqwest 0.13.5",
- "semver",
- "serde",
- "toml_edit",
- "url",
-]
-
-[[package]]
 name = "dataset-core"
 version = "0.1.0"
 dependencies = [
