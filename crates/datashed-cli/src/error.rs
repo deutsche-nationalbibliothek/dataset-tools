@@ -2,8 +2,15 @@ use std::process::ExitCode;
 
 use tokio::task::JoinError;
 
+#[macro_export]
+macro_rules! bail {
+    ($($arg:tt)*) => {
+        return Err($crate::DatashedError::Other(format!($($arg)*)))
+    };
+}
+
 #[derive(Debug, thiserror::Error)]
-pub enum DatasetError {
+pub enum DatashedError {
     #[error(transparent)]
     IO(#[from] std::io::Error),
 
@@ -26,24 +33,18 @@ pub enum DatasetError {
     Other(String),
 }
 
-impl DatasetError {
+impl DatashedError {
     pub fn other<T: Into<String>>(message: T) -> Self {
         Self::Other(message.into())
     }
 }
 
-impl From<JoinError> for DatasetError {
+impl From<JoinError> for DatashedError {
     fn from(err: JoinError) -> Self {
         Self::Other(format!("{err}"))
     }
 }
 
-impl From<reqwest::Error> for DatasetError {
-    fn from(err: reqwest::Error) -> Self {
-        Self::Other(format!("{err}"))
-    }
-}
+pub type DatashedResult<T> = Result<T, DatashedError>;
 
-pub type DatasetResult<T> = Result<T, DatasetError>;
-
-pub type CommandResult = DatasetResult<ExitCode>;
+pub type CommandResult = DatashedResult<ExitCode>;

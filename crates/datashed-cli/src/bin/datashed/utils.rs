@@ -4,8 +4,7 @@ use std::io::stdout;
 use std::path::{Path, PathBuf};
 
 use actix_web::rt::task::spawn_blocking;
-use dataset_core::DatasetResult;
-use datashed::Datashed;
+use datashed::{Datashed, DatashedResult};
 use polars::prelude::*;
 use polars::sql::SQLContext;
 
@@ -35,7 +34,7 @@ pub(crate) fn is_arrow<P: AsRef<Path>>(
 
 pub(crate) fn read_df<P: AsRef<Path>>(
     path: P,
-) -> DatasetResult<DataFrame> {
+) -> DatashedResult<DataFrame> {
     let path = path.as_ref().to_path_buf();
 
     Ok(match path.extension().and_then(OsStr::to_str) {
@@ -51,7 +50,7 @@ pub(crate) fn read_df<P: AsRef<Path>>(
 pub(crate) fn write_df(
     df: &mut DataFrame,
     path: Option<PathBuf>,
-) -> DatasetResult<()> {
+) -> DatashedResult<()> {
     if let Some(path) = path {
         match path.extension().and_then(OsStr::to_str) {
             Some("csv") => {
@@ -118,7 +117,7 @@ pub(crate) fn unnest_index(
 pub(crate) async fn read_index(
     datashed: &Datashed,
     filter: &FilterOpts,
-) -> DatasetResult<DataFrame> {
+) -> DatashedResult<DataFrame> {
     let index = if let Some(ref path) = filter.index {
         IpcReader::new(File::open(path)?).finish()?
     } else {

@@ -2,10 +2,9 @@ use std::fs::File;
 use std::path::PathBuf;
 use std::{env, fs};
 
-use dataset_core::{DatasetResult, bail};
 use polars::prelude::*;
 
-use crate::Config;
+use crate::{Config, DatashedResult, bail};
 
 pub struct Datashed {
     /// The root directory of the datashed.
@@ -23,7 +22,7 @@ impl Datashed {
     ///
     /// This function fails, if neither the current directory nor any
     /// parent directory contains a datashed [Config].
-    pub fn discover() -> DatasetResult<Self> {
+    pub fn discover() -> DatashedResult<Self> {
         let mut root_dir = env::current_dir()?;
 
         loop {
@@ -43,7 +42,7 @@ impl Datashed {
     }
 
     /// Returns the config associated with the datashed.
-    pub fn config(&self) -> DatasetResult<Config> {
+    pub fn config(&self) -> DatashedResult<Config> {
         Config::from_path(self.root_dir.join(Self::CONFIG))
     }
 
@@ -58,7 +57,7 @@ impl Datashed {
     }
 
     /// Returns the index associated with the datashed.
-    pub fn index(&self) -> DatasetResult<DataFrame> {
+    pub fn index(&self) -> DatashedResult<DataFrame> {
         Ok(IpcReader::new(File::open(
             self.base_dir().join(Self::INDEX),
         )?)
