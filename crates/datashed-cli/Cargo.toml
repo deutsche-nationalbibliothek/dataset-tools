@@ -34,7 +34,6 @@ actix-web = { workspace = true }
 bstr = { workspace = true }
 clap_complete = { workspace = true }
 clap = { workspace = true }
-dataset-core = { workspace = true }
 env_logger = { workspace = true }
 flate2 = { workspace = true }
 hashbrown = { workspace = true }
@@ -55,6 +54,8 @@ serde_json = { workspace = true }
 serde = { workspace = true }
 sha2 = { workspace = true }
 tar = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["rt"] }
 toml_edit = { workspace = true }
 unicode_categories = { workspace = true }
 unicode-normalization = { workspace = true }

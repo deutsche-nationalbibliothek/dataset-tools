@@ -1,9 +1,9 @@
 use std::process::ExitCode;
 
-pub(crate) use dataset_core::{
-    CommandResult, DatasetError, DatasetResult, bail,
+pub(crate) use datashed::{
+    CommandResult, Config, Datashed, DatashedError, DatashedResult,
+    bail,
 };
-pub(crate) use datashed::{Config, Datashed};
 pub(crate) use indicatif::{
     ParallelProgressIterator, ProgressIterator,
 };
