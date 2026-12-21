@@ -2,7 +2,6 @@
 name = "datashed-cli"
 authors.workspace = true
 edition.workspace = true
-homepage.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
@@ -68,5 +67,3 @@ approx = { workspace = true }
 assert_cmd = { workspace = true }
 assert_fs = { workspace = true }
 predicates = { workspace = true }
-
-

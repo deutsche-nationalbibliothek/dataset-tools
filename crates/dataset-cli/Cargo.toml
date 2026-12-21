@@ -13,11 +13,7 @@ path = "src/main.rs"
 
 [features]
 default = []
-performant = [
-  "dataset-core/performant",
-  "polars/cse",
-  "polars/performant",
-]
+performant = ["dataset-core/performant", "polars/cse", "polars/performant"]
 
 [dependencies]
 actix-web = { workspace = true }
